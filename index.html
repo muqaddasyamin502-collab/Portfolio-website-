@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER-NEURAL AI | Muqaddas Yamin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* === CYBERPUNK VARIABLES === */
+        
+         :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+            --neon-pink: #ff00ff;
+            --neon-green: #00ff9d;
+            --matrix-green: #0f0;
+            --cyber-yellow: #ffb800;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --glass-bg: rgba(20, 20, 40, 0.25);
+            --glass-border: rgba(0, 243, 255, 0.15);
+            --glow-blue: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+            --glow-purple: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+            --glow-pink: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+            --text-glow: 0 0 10px currentColor;
+            --neural-gradient: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            --cyber-grid: linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* === NEURAL PARTICLE BACKGROUND === */
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+        }
+        
+        .cyber-grid {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: var(--cyber-grid);
+            background-size: 50px 50px;
+            z-index: -2;
+            opacity: 0.3;
+        }
+        
+        .scanlines {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient( to bottom, transparent 50%, rgba(0, 255, 0, 0.03) 50%);
+            background-size: 100% 4px;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+        
+        @keyframes scanline {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+        /* === GLASSMORPHISM CONTAINER === */
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        /* === CYBER HEADER === */
+        
+        .cyber-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+        }
+        
+        .neural-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cyber-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .hologram-logo {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            background: var(--neural-gradient);
+            border-radius: 10px;
+            animation: hologram 3s ease-in-out infinite;
+            box-shadow: var(--glow-blue);
+        }
+        
+        @keyframes hologram {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.05);
+            }
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--neural-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--text-glow);
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            text-decoration: none;
+            padding: 10px 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-link::before {
+            content: '>';
+            position: absolute;
+            left: -15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-link:hover::before {
+            opacity: 1;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-pink);
+            text-shadow: var(--glow-pink);
+        }
+        
+        .cyber-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        /* === HERO SECTION === */
+        
+        .cyber-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: var(--cyber-grid);
+            background-size: 100px 100px;
+            animation: gridMove 20s linear infinite;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(-50px, -50px);
+            }
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero-left {
+            position: relative;
+        }
+        
+        .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .cyber-title .neon-text {
+            background: var(--neural-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(185, 103, 255, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .typing-container {
+            min-height: 60px;
+            margin-bottom: 30px;
+        }
+        
+        .typing-text {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--matrix-green);
+            text-shadow: 0 0 10px var(--matrix-green);
+            border-right: 2px solid var(--matrix-green);
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%,
+            100% {
+                border-color: var(--matrix-green);
+            }
+            50% {
+                border-color: transparent;
+            }
+        }
+        
+        .hero-bio {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #ccc;
+            line-height: 1.8;
+        }
+        
+        .cyber-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: rgba(0, 243, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-right: 20px;
+        }
+        
+        .cyber-btn:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .hero-right {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .hologram-avatar {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            border-radius: 50%;
+            background: var(--neural-gradient);
+            animation: rotate 20s linear infinite;
+            box-shadow: 0 0 100px var(--neon-blue), 0 0 200px var(--neon-purple), inset 0 0 50px rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .hologram-avatar::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: var(--dark-bg);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .avatar-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            width: 80%;
+        }
+        
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        /* === GLASS CARDS === */
+        
+        .cyber-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--neural-gradient);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), var(--glow-blue);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--neural-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+        }
+        /* === EDUCATION TIMELINE === */
+        
+        .cyber-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        
+        .cyber-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--neural-gradient);
+            transform: translateX(-50%);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+        
+        .timeline-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .timeline-year {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-green);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-shadow: var(--text-glow);
+        }
+        
+        .timeline-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+        /* === SKILLS MATRIX === */
+        
+        .skills-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .skill-category {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--neural-gradient);
+        }
+        
+        .skill-item {
+            margin-bottom: 20px;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .skill-name {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-blue);
+        }
+        
+        .skill-percent {
+            color: var(--neon-green);
+        }
+        
+        .cyber-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cyber-progress {
+            height: 100%;
+            background: var(--neural-gradient);
+            border-radius: 4px;
+            width: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        /* === CONTACT TERMINAL === */
+        
+        .cyber-terminal {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-green);
+            border-radius: 10px;
+            padding: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.2);
+        }
+        
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--neon-green);
+        }
+        
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+            margin-right: 20px;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red {
+            background: #ff5f56;
+        }
+        
+        .dot-yellow {
+            background: #ffbd2e;
+        }
+        
+        .dot-green {
+            background: #27ca3f;
+        }
+        
+        .terminal-title {
+            color: var(--neon-green);
+            font-size: 1.2rem;
+        }
+        
+        .terminal-content {
+            min-height: 200px;
+        }
+        
+        .terminal-line {
+            margin-bottom: 15px;
+            color: #0f0;
+            font-size: 1.1rem;
+        }
+        
+        .terminal-line::before {
+            content: '> ';
+            color: var(--neon-green);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .contact-chip {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+        
+        .contact-chip:hover {
+            border-color: var(--neon-pink);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-pink);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--neural-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        /* === FOOTER === */
+        
+        .cyber-footer {
+            background: rgba(5, 5, 8, 0.9);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--glass-border);
+            padding: 50px 0 20px;
+            margin-top: 100px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .social-matrix {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #666;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* === RESPONSIVE DESIGN === */
+        
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hologram-avatar {
+                width: 300px;
+                height: 300px;
+            }
+            .cyber-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 15, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: left 0.5s ease;
+                z-index: 999;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .cyber-toggle {
+                display: block;
+            }
+            .cyber-title {
+                font-size: 1.5rem;
+            }
+            .timeline-item {
+                width: 90%;
+                left: 5% !important;
+                margin-bottom: 30px;
+            }
+            .cyber-timeline::before {
+                left: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cyber-title {
+                font-size: 2rem;
+            }
+            .typing-text {
+                font-size: 1.2rem;
+            }
+            .hologram-avatar {
+                width: 250px;
+                height: 250px;
+            }
+        }
+        /* === SCROLL ANIMATIONS === */
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- === PARTICLE BACKGROUND === -->
+    <div id="particles-js"></div>
+    <div class="cyber-grid"></div>
+    <div class="scanlines"></div>
+
+    <!-- === CYBER HEADER === -->
+    <header class="cyber-header">
+        <div class="container">
+            <nav class="neural-nav">
+                <div class="cyber-logo">
+                    <div class="hologram-logo"></div>
+                    <div class="logo-text">AI Student Portfolio </div>
+                </div>
+                <button class="cyber-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link">HOME</a></li>
+                    <li><a href="#about" class="nav-link">BIO</a></li>
+                    <li><a href="#education" class="nav-link">EDUCATION</a></li>
+                    <li><a href="#skills" class="nav-link">SKILLS</a></li>
+                    <li><a href="#contact" class="nav-link">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- === HERO SECTION === -->
+    <section class="cyber-hero" id="home">
+        <div class="hero-grid"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left slide-in-left">
+                    <h1 class="cyber-title">
+                        BZU <span class="neon-text">BS</span><br> AI STUDENT
+                    </h1>
+                    <div class="typing-container">
+                        <div class="typing-text" id="typingText"></div>
+                    </div>
+                    <p class="hero-bio">
+                        <span style="color: var(--neon-blue);"></span> Muqaddas Yamin - BS Artificial Intelligence student at BZU Multan.<br> Specializing in neural networks, machine learning, and cybernetic systems.<br> Building the future of AI with
+                        Pakistani innovation.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="cyber-btn">
+                            <i class="fas fa-terminal"></i> CONNECT
+                        </a>
+                        <a href="#skills" class="cyber-btn">
+                            <i class="fas fa-code"></i> SKILLS MATRIX
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-right slide-in-right">
+                    <div class="hologram-avatar">
+                        <div class="neural-network"></div>
+                        <div class="avatar-content">
+                            <h3 style="color: var(--neon-pink); font-family: 'Orbitron'; font-size: 1.0rem;">MUQADDAS YAMIN</h3>
+                            <p style="color: var(--neon-green); font-family: 'Share Tech Mono';">AI Student</p>
+                            <div class="stats-grid" style="margin-top: 10px;">
+                                <div style="color: var(--neon-blue);">[BZU_MULTAN]</div>
+                                <div style="color: var(--neon-purple);">[2025-2029]</div>
+                                <div style="color: var(--neon-pink);">[Web Expert]</div>
+                                <div style="color: var(--matrix-green);">[AI_learner]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === ABOUT SECTION === -->
+    <section class="cyber-section" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">SYSTEM_BIO</h2>
+            <div class="glass-card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="card-title">NEURAL PROFILE</h3>
+                <p>[ID]: Muqaddas Yamin<br> [LOCATION]: Multan, Pakistan<br> [STATUS]: BS Artificial Intelligence (1st Semester)<br> [INSTITUTION]: Bahauddin Zakariya University<br> [SPECIALIZATION]: Neural Networks & ML</p>
+                <p>Transitioning from Medical Sciences to Computer Science, now pursuing Artificial Intelligence at BZU. Building expertise in machine learning algorithms, data science, and AI ethics with a focus on applying AI solutions to healthcare and
+                    education sectors in Pakistan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- === EDUCATION TIMELINE === -->
+    <section class="cyber-section" id="education">
+        <div class="container">
+            <h2 class="section-title fade-in">EDUCATION_MATRIX</h2>
+            <div class="cyber-timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">[2020-2023]</div>
+                        <h3 class="timeline-title">MATRICULATION (MEDICAL)</h3>
+                        <p><i class="fas fa-graduation-cap" style="color: var(--neon-green);"></i> Muslim Girls School, Multan</p>
+                        <p>Established foundation in biological sciences, developing analytical and systematic thinking patterns essential for computational biology applications.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">[2023-2025]</div>
+                        <h3 class="timeline-title">INTERMEDIATE (ICS - COMPUTER SCIENCE)</h3>
+                        <p><i class="fas fa-laptop-code" style="color: var(--neon-blue);"></i> Muslim Girls College, Multan</p>
+                        <p>Transitioned to computational sciences, mastering programming fundamentals, database architecture, and algorithmic thinking.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">[2025-2029]</div>
+                        <h3 class="timeline-title">BS ARTIFICIAL INTELLIGENCE</h3>
+                        <p><i class="fas fa-robot" style="color: var(--neon-purple);"></i> Bahauddin Zakariya University, Multan</p>
+                        <p>Currently in first semester, focusing on core AI concepts, neural networks, machine learning algorithms, and data structures. Expected graduation: 2029.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === SKILLS MATRIX === -->
+    <section class="cyber-section" id="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">SKILLS_MATRIX</h2>
+            <div class="skills-matrix">
+                <div class="skill-category fade-in">
+                    <h3 class="card-title"><i class="fas fa-cogs"></i> AI/ML CORE</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Machine Learning</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Neural Networks</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Data Science</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="card-title"><i class="fas fa-code"></i> DEVELOPMENT</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Web Technologies</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Algorithm Design</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="88"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3 class="card-title"><i class="fas fa-tools"></i> TECHNICAL</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Research & Analysis</span>
+                            <span class="skill-percent">92%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">AI Ethics</span>
+                            <span class="skill-percent">78%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="78"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Problem Solving</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="cyber-bar">
+                            <div class="cyber-progress" data-width="95"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === CONTACT TERMINAL === -->
+    <section class="cyber-section" id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">CONTACT TERMINAL</h2>
+            <div class="cyber-terminal fade-in">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="terminal-dot dot-red"></div>
+                        <div class="terminal-dot dot-yellow"></div>
+                        <div class="terminal-dot dot-green"></div>
+                    </div>
+                    <div class="terminal-title">Muqaddas Yamin</div>
+                </div>
+                <div class="terminal-content">
+                    <div class="terminal-line">[SYSTEM]: Initializing contact protocols...</div>
+                    <div class="terminal-line">[USER]: Muqaddas Yamin - AI Student</div>
+                    <div class="terminal-line">[LOCATION]: Multan, Pakistan</div>
+                    <div class="terminal-line">[STATUS]: Available for AI projects & research</div>
+                    <div class="terminal-line">[EMAIL]: muqaddasyamin502@gmail.com</div>
+                    <div class="terminal-line">[PHONE]: +92 318 8195451</div>
+                    <div class="terminal-line">[UNIVERSITY]: Bahauddin Zakariya University (BZU)</div>
+                    <div class="terminal-line">[SPECIALIZATION]: Artificial Intelligence</div>
+                    <div class="terminal-line">[SYSTEM]: Ready for connection...</div>
+                </div>
+            </div>
+            <div class="contact-grid">
+                <a href="mailto:muqaddasyamin502@gmail.com" class="contact-chip fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>EMAIL</h3>
+                        <p>muqaddasyamin502@gmail.com</p>
+                    </div>
+                </a>
+                <a href="tel:+923188195451" class="contact-chip fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3>PHONE</h3>
+                        <p>+92 318 8195451</p>
+                    </div>
+                </a>
+                <a href="https://linkedin.com/in/muqaddas-yamin-43bbb7384" target="_blank" class="contact-chip fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div>
+                        <h3>LINKEDIN</h3>
+                        <p>/muqaddas-yamin</p>
+                    </div>
+                </a>
+                <a href="https://instagram.com/itz._.muqaddas._.rajpoot" target="_blank" class="contact-chip fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div>
+                        <h3>INSTAGRAM</h3>
+                        <p>@itz._.muqaddas._.rajpoot</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- === FOOTER === -->
+    <footer class="cyber-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="cyber-logo">
+                    <div class="hologram-logo"></div>
+                    <div class="logo-text">NEURAL_AI</div>
+                </div>
+                <div class="social-matrix">
+                    <a href="https://linkedin.com/in/muqaddas-yamin-43bbb7384" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://instagram.com/itz._.muqaddas._.rajpoot" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="mailto:muqaddasyamin502@gmail.com" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+923188195451" class="social-link">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>[SYSTEM]: © 2026 CYBER-NEURAL AI PORTAL | MUQADDAS YAMIN | BS AI @ BZU MULTAN</p>
+                <p>[STATUS]: All systems operational | Last updated: [CURRENT_TIMESTAMP]</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === JAVASCRIPT === -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // === PARTICLE BACKGROUND ===
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 150,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: ["#00f3ff", "#b967ff", "#ff00ff"]
+                },
+                shape: {
+                    type: "circle"
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true
+                },
+                size: {
+                    value: 3,
+                    random: true
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00f3ff",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "repulse"
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    }
+                }
+            }
+        });
+
+        // === AUTO-TYPING TEXT ===
+        const typingText = document.getElementById('typingText');
+        const texts = [
+            "Initializing neural network protocols...",
+            "Loading AI learning matrix...",
+            "Booting cybernetic interface...",
+            "Welcome to CYBER-NEURAL AI portal",
+            "Muqaddas Yamin - AI Developer"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeEffect() {
+            const currentText = texts[textIndex];
+
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                typingSpeed = 1500;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typingSpeed = 500;
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        // Start typing effect
+        setTimeout(typeEffect, 1000);
+
+        // === MOBILE NAVIGATION ===
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.innerHTML = navLinks.classList.contains('active') ?
+                '<i class="fas fa-times"></i>' :
+                '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // === SCROLL ANIMATIONS ===
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // === PROGRESS BAR ANIMATION ===
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.cyber-progress');
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                bar.style.width = width + '%';
+            });
+        }
+
+        // Animate progress bars when in view
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        document.querySelectorAll('.skill-category').forEach(el => {
+            progressObserver.observe(el);
+        });
+
+        // === TERMINAL TYPING EFFECT ===
+        function terminalType() {
+            const lines = document.querySelectorAll('.terminal-line');
+            lines.forEach((line, index) => {
+                line.style.opacity = '0';
+                line.style.animation = 'none';
+
+                setTimeout(() => {
+                    line.style.transition = 'opacity 0.5s ease';
+                    line.style.opacity = '1';
+                }, index * 300);
+            });
+        }
+
+        // Initialize terminal typing
+        setTimeout(terminalType, 2000);
+
+        // === GLOW EFFECT ON SCROLL ===
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const hero = document.querySelector('.cyber-hero');
+            if (hero) {
+                hero.style.backgroundPositionY = scrollY * 0.5 + 'px';
+            }
+        });
+
+        // === INTERACTIVE NEURAL NETWORK ===
+        function createNeuralNetwork() {
+            const container = document.querySelector('.neural-network');
+            if (!container) return;
+
+            const connections = 20;
+            for (let i = 0; i < connections; i++) {
+                const line = document.createElement('div');
+                line.style.position = 'absolute';
+                line.style.width = '2px';
+                line.style.height = Math.random() * 100 + 50 + 'px';
+                line.style.background = 'linear-gradient(to bottom, transparent, var(--neon-blue), transparent)';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.top = Math.random() * 100 + '%';
+                line.style.transform = `rotate(${Math.random() * 360}deg)`;
+                line.style.animation = `pulse ${Math.random() * 3 + 2}s infinite alternate`;
+                line.style.opacity = '0.3';
+                container.appendChild(line);
+            }
+        }
+
+        createNeuralNetwork();
+
+        // === HOVER EFFECTS FOR CARDS ===
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // === REAL-TIME CLOCK ===
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const dateString = now.toLocaleDateString('en-US', {
+                weekday: 'short',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+
+            const clockElement = document.querySelector('.copyright p:last-child');
+            if (clockElement) {
+                clockElement.innerHTML = `[TIME]: ${timeString} | [DATE]: ${dateString} | [STATUS]: Active`;
+            }
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+
+</html>
